@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>메모장 & 그림판</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; height: 100vh; display: flex; flex-direction: column; }
+    .tabs { display: flex; background: #ecebe9; border-bottom: 1px solid #ccc; }
+    .tab { padding: 10px 20px; cursor: pointer; border: none; background: none; font-size: 14px; }
+    .tab.active { background: #fff; font-weight: bold; border-bottom: 2px solid #0078d4; }
+    .toolbar { display: flex; gap: 8px; align-items: center; padding: 8px; background: #f5f5f5; border-bottom: 1px solid #ddd; }
+    .toolbar button { padding: 6px 12px; cursor: pointer; }
+    .view { flex: 1; display: none; overflow: hidden; }
+    .view.active { display: flex; flex-direction: column; }
+    #editor { flex: 1; width: 100%; border: none; outline: none; padding: 12px; font-size: 15px; resize: none; font-family: Consolas, monospace; }
+    #canvasWrap { flex: 1; overflow: auto; background: #ddd; display: flex; justify-content: center; align-items: center; }
+    #canvas { background: #fff; box-shadow: 0 0 5px rgba(0,0,0,.3); cursor: crosshair; }
+    label { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <button class="tab active" data-tab="notepad">📝 메모장</button>
+    <button class="tab" data-tab="paint">🎨 그림판</button>
+  </div>
+
+  <!-- 메모장 -->
+  <div class="view active" id="notepad">
+    <div class="toolbar">
+      <button id="openBtn">열기</button>
+      <button id="saveTextBtn">저장</button>
+      <span id="fileName" style="font-size:13px;color:#666;"></span>
+    </div>
+    <textarea id="editor" placeholder="여기에 입력하세요..."></textarea>
+  </div>
+
+  <!-- 그림판 -->
+  <div class="view" id="paint">
+    <div class="toolbar">
+      <label>색상 <input type="color" id="color" value="#000000" /></label>
+      <label>굵기 <input type="range" id="size" min="1" max="30" value="3" /></label>
+      <button id="eraserBtn">지우개</button>
+      <button id="clearBtn">전체 지우기</button>
+      <button id="saveImgBtn">PNG 저장</button>
+    </div>
+    <div id="canvasWrap">
+      <canvas id="canvas" width="900" height="560"></canvas>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
